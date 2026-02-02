@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Valentine 💘</title>
+  <style>
+    body {
+      background-color: #ffd6e7;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      height: 100vh;
+      overflow: hidden;
+      padding-top: 50px;
+    }
+
+    img {
+      width: 250px;
+      border-radius: 15px;
+    }
+
+    h1 {
+      margin: 20px;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 10px 25px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    #yes {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #no {
+      background-color: #555;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMWp3bnd5NnowZzd2dWV5bDZ6ZTF4NnpuMGFkMmtoc3ZidW13bDhnbSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/ANjMpBvC9LeRUopsoU/giphy.gif">
+
+  <h1>Tassou habibti !! Will you be my Valentine? 💖</h1>
+
+  <button id="yes" onclick="yes()">Yes 💕</button>
+  <button id="no" onclick="no()">No 💔</button>
+
+  <script>
+    let yesSize = 20; // YES button size
+    let messageIndex = 0;
+
+    const messages = [
+      "le 3aad 😭",
+      "hayaa habibii ☹️",
+      "hobyyy 🙄",
+      "ti sayb el no 😡",
+      "emchi 3aad 🥺",
+      "hehi ark7i 🤨",
+      "yezi bla fadlka masta 🥹",
+      "ok 💔",
+      "bara mrigl 😞",
+      "walla ma tsaybha....",
+      "ya tasniiiim 😭",
+      "kahwa ay enzel yes wfe",
+    ];
+
+    function yes() {
+      document.body.innerHTML = `
+        <div style="display:flex; flex-direction:column; justify-content:center; align-items:center; height:100vh; text-align:center; background-color:#ffd6e7; font-family:Arial, sans-serif;">
+          <h1>3RAFTEK BCH T9OUL YESS !! YA ROU7Y ENTY ❤️🥰</h1>
+          <img src="https://media.giphy.com/media/l4FGpP4lxGGgK5CBW/giphy.gif" style="width:250px; border-radius:15px; margin-top:20px;">
+        </div>
+      `;
+    }
+
+    function no() {
+      // Grow YES
+      yesSize += 9;
+      document.getElementById("yes").style.fontSize = yesSize + "px";
+
+      // Move NO randomly
+      const noBtn = document.getElementById("no");
+      noBtn.style.position = "absolute";
+
+      const maxX = window.innerWidth - noBtn.offsetWidth;
+      const maxY = window.innerHeight - noBtn.offsetHeight;
+
+      const randomX = Math.random() * maxX;
+      const randomY = Math.random() * maxY;
+
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+
+      // Change NO button text
+      noBtn.textContent = messages[messageIndex];
+      messageIndex = (messageIndex + 1) % messages.length;
+    }
+  </script>
+
+</body>
+</html>
